@@ -20,7 +20,7 @@ public:
     {
         m_lastOn = millis();
         m_ledState = true;
-        digitalWrite(LED_BUILTIN, LOW ^ m_backgroundEnabled);
+        digitalWrite(m_output, LOW ^ m_backgroundEnabled);
     }
 
     virtual void setBackgroundLight(bool enabled) override
@@ -45,7 +45,7 @@ public:
             {
                 m_ledState = false;
             // we invert with party mode to make the led constantly light if it's enabled
-            digitalWrite(LED_BUILTIN, HIGH ^ m_backgroundEnabled);
+            digitalWrite(m_output, HIGH ^ m_backgroundEnabled);
             }
         }
     }

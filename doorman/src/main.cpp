@@ -38,6 +38,10 @@
 const uint WATCHDOG_TIMEOUT_S = 30;
 const uint WIFI_DISCONNECT_FORCED_RESTART_S = 60;
 
+#ifndef SERIAL_LOG_BAUD
+#define SERIAL_LOG_BAUD 115200
+#endif
+
 WiFiClient net;
 PubSubClient client(net);
 MqttView g_mqttView(&client);
@@ -50,12 +54,16 @@ ApiServer server(&g_settings);
 #define RGB_LED_PIN 2
 #endif
 
+#ifndef STATUS_LED_PIN
+#define STATUS_LED_PIN LED_BUILTIN
+#endif
+
 #ifdef SUPPORT_RGB_LED
 #include "led_rgb.h"
 Led *g_led = new LedRGB(RGB_LED_PIN);
 #else
 #include "led_builtin.h"
-Led *g_led = new LedBuiltin(LED_BUILTIN);
+Led *g_led = new LedBuiltin(STATUS_LED_PIN);
 #endif
 
 const char *HOMEASSISTANT_STATUS_TOPIC = "homeassistant/status";
@@ -301,7 +309,7 @@ void setup()
     esp_task_wdt_init(WATCHDOG_TIMEOUT_S, true); // enable panic so ESP32 restarts
     esp_task_wdt_add(NULL);                      // add current thread to WDT watch
 #endif
-    Serial.begin(115200);
+    Serial.begin(SERIAL_LOG_BAUD);
 
     g_led->begin();
     // turn on led until boot sequence finished

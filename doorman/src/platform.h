@@ -14,16 +14,19 @@
 #define RGB_LED_PIN 47
 #endif
 
-#ifdef DOORMAN_S3
+#ifdef DOORMAN_C3
+#define PIN_BUS_READ 5
+#define PIN_BUS_WRITE 6
+#define STATUS_LED_PIN 8
+#define SYSTEM_NAME "Doorman-C3 SuperMini"
+#elif defined(DOORMAN_S3)
 #define PIN_BUS_READ 9
 #define PIN_BUS_WRITE 8
 #define SYSTEM_NAME "Doorman-S3"
-#else
-    #ifdef ESP32
-    #define PIN_BUS_READ 12
-    #define PIN_BUS_WRITE 13
-    #define SYSTEM_NAME "ESP32 Doorman"
-    #endif
+#elif defined(ESP32)
+#define PIN_BUS_READ 12
+#define PIN_BUS_WRITE 13
+#define SYSTEM_NAME "ESP32 Doorman"
 #endif
 
 const char DEFAULT_AP_PASSWORD[] = "doormanadmin";
