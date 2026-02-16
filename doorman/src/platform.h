@@ -14,7 +14,7 @@
 #define RGB_LED_PIN 47
 #endif
 
-#ifdef ARDUINO_ESP32C3_DEV
+#ifdef DOORMAN_C3
 #define PIN_BUS_READ 5
 #define PIN_BUS_WRITE 6
 #define SYSTEM_NAME "Doorman-C3"
