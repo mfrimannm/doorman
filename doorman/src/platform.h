@@ -14,11 +14,10 @@
 #define RGB_LED_PIN 47
 #endif
 
-#ifdef DOORMAN_C3
+#ifdef ARDUINO_ESP32C3_DEV
 #define PIN_BUS_READ 5
 #define PIN_BUS_WRITE 6
-#define STATUS_LED_PIN 8
-#define SYSTEM_NAME "Doorman-C3 SuperMini"
+#define SYSTEM_NAME "Doorman-C3"
 #elif defined(DOORMAN_S3)
 #define PIN_BUS_READ 9
 #define PIN_BUS_WRITE 8
